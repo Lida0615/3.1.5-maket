@@ -1,0 +1,191 @@
+@use '../variables' as *;
+
+.round-button {
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background-color: $color-pink;
+  background-position: center;
+  background-repeat: no-repeat;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    opacity: 0.72;
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+
+  &--burger { background-image: url('../img/burger.svg'); }
+  &--close { background-image: url('../img/cancel.svg'); }
+  &--search { background-image: url('../img/search.svg'); }
+  &--call { background-image: url('../img/call.svg'); }
+  &--chat { background-image: url('../img/chat.svg'); }
+  &--profile { background-image: url('../img/profile.svg'); }
+  &--repair { background-image: url('../img/repair.svg'); }
+  &--status { background-image: url('../img/check-status.svg'); }
+}
+
+.go-button {
+  display: block;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 40px;
+  border: 2px solid $color-pink;
+  border-radius: 50%;
+  background: url('../img/dropdown.svg') center no-repeat;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+
+  &:hover {
+    background-color: rgba($color-pink, 0.08);
+    transform: translateX(2px);
+  }
+}
+
+.show-more {
+  display: inline-flex;
+  min-height: 24px;
+  padding: 0;
+  align-items: center;
+  border: 0;
+  color: $color-text;
+  background: transparent;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  letter-spacing: -0.2px;
+  cursor: pointer;
+
+  &__icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 8px;
+    background: url('../img/expand.svg') center no-repeat;
+    transition: transform 0.25s ease;
+  }
+
+  &[aria-expanded='true'] &__icon {
+    transform: rotate(180deg);
+  }
+}
+
+.order-button {
+  display: inline-flex;
+  min-width: 119px;
+  height: 32px;
+  padding: 0 10px 0 12px;
+  align-items: center;
+  justify-content: space-between;
+  border: 0;
+  border-radius: 16px;
+  color: $color-white;
+  background: $color-pink;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  letter-spacing: -0.15px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+
+  span {
+    width: 24px;
+    height: 24px;
+    background: url('../img/dropdown2.svg') center no-repeat;
+  }
+
+  &:hover {
+    opacity: 0.72;
+    transform: scale(1.02);
+  }
+}
+
+.modal-panel {
+  position: fixed;
+  z-index: 12;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 440px;
+  height: 100dvh;
+  padding: 24px 16px;
+  overflow-y: auto;
+  border-left: 1px solid $color-line;
+  background: $color-white;
+  box-shadow: -16px 0 52px rgba(14, 24, 80, 0.2);
+  transform: translateX(110%);
+  transition: transform 0.25s ease;
+
+  &--open { transform: translateX(0); }
+
+  &__title {
+    position: relative;
+    margin-top: 40px;
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 32px;
+    letter-spacing: -0.6px;
+
+    &::before {
+      position: absolute;
+      top: -4px;
+      left: -16px;
+      width: 4px;
+      height: 40px;
+      border-radius: 0 4px 4px 0;
+      background: $color-accent;
+      content: '';
+    }
+  }
+}
+
+.modal-form {
+  display: flex;
+  margin-top: 24px;
+  flex-direction: column;
+  gap: 16px;
+
+  &__field { display: block; }
+  &__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+  &__input {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 16px;
+    border: 1px solid $color-border;
+    border-radius: 8px;
+    color: $color-text;
+    background: $color-white;
+    font-weight: 500;
+
+    &::placeholder { color: $color-placeholder; }
+    &--textarea { min-height: 118px; resize: vertical; }
+  }
+
+  &__agreement {
+    color: $color-muted;
+    font-size: 14px;
+    line-height: 16px;
+    a { color: $color-pink; }
+  }
+
+  &__submit { align-self: flex-end; }
+}
+
+@media (min-width: $tablet) {
+  .modal-panel {
+    padding: 32px;
+
+    &__close { position: absolute; top: 32px; left: -72px; }
+    &__title { margin-top: 0; &::before { left: -32px; } }
+  }
+}

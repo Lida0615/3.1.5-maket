@@ -1,0 +1,38 @@
+@use '../variables' as *;
+
+.page-footer {
+  display: flex;
+  padding: 16px;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  border-top: 1px solid $color-line;
+  color: $color-muted;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 16px;
+  text-align: center;
+
+  &__notice { max-width: 312px; }
+}
+
+@media (min-width: $tablet) {
+  .page-footer {
+    min-height: 81px;
+    padding: 32px 24px;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    text-align: left;
+
+    &__copyright,
+    &__policy,
+    &__notice { width: 30%; }
+    &__policy { text-align: center; }
+    &__notice { text-align: right; }
+  }
+}
+
+@media (min-width: $desktop) {
+  .page-footer { padding-right: 32px; padding-left: 32px; }
+}

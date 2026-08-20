@@ -1,0 +1,222 @@
+@use '../variables' as *;
+
+.price-section {
+  overflow: hidden;
+
+  &__title {
+    display: flex;
+    min-height: 56px;
+    padding: 16px;
+    align-items: center;
+    border-top: 1px solid $color-line;
+    color: $color-muted;
+    background: linear-gradient(to right, $color-background, $color-white);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+    text-transform: uppercase;
+  }
+
+  &__body { padding: 16px 0 40px; }
+  &__header { display: none; }
+  &__slider {
+    width: calc(100% - 8px);
+    margin-left: 8px;
+
+    &::after {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      right: 0;
+      width: 24px;
+      height: 200px;
+      background: linear-gradient(to left, $color-background 16%, rgba($color-background, 0));
+      content: '';
+      pointer-events: none;
+    }
+  }
+
+  &__pagination {
+    position: static;
+    min-height: 12px;
+    margin-top: 16px;
+
+    .swiper-pagination-bullet {
+      width: 12px;
+      height: 12px;
+      margin: 0 6px !important;
+      background: #dddddd;
+      opacity: 1;
+    }
+
+    .swiper-pagination-bullet-active { background: $color-placeholder; }
+  }
+}
+
+.price-list {
+  &__item {
+    position: relative;
+    display: flex;
+    width: 260px !important;
+    height: 200px;
+    padding: 16px;
+    flex-direction: column;
+    gap: 16px;
+    border-radius: 6px;
+    background: $color-white;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.2px;
+
+    .order-button {
+      position: absolute;
+      right: 16px;
+      bottom: 16px;
+    }
+  }
+
+  &__cell { display: flex; flex-direction: column; }
+
+  &__label {
+    margin-bottom: 4px;
+    color: $color-muted;
+    font-weight: 500;
+    line-height: 16px;
+  }
+}
+
+.price-section .price-list__item {
+  display: flex;
+  height: 200px;
+}
+
+.price-section .price-section__slider {
+  margin-right: 0;
+  margin-left: 8px;
+}
+
+.catalog .catalog__pagination,
+.price-section .price-section__pagination {
+  position: static;
+}
+
+.commercial-offer {
+  padding: 0 16px;
+  margin-top: 24px;
+
+  &__text {
+    max-width: 421px;
+    margin-bottom: 16px;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.2px;
+  }
+
+  &__link {
+    display: inline;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+
+    &::after {
+      display: inline-block;
+      width: 8px;
+      height: 12px;
+      margin-left: 8px;
+      vertical-align: -1px;
+      background: url('../img/dropdown.svg') center / contain no-repeat;
+      content: '';
+    }
+  }
+}
+@media (min-width: $tablet) {
+  .price-section {
+    &__title { padding-right: 24px; padding-left: 24px; }
+    &__body { padding: 24px 24px 40px; }
+    &__slider { padding: 0; overflow: visible; }
+    &__slider::after { display: none; }
+    &__pagination { display: none; }
+
+    &__header {
+      display: grid;
+      height: 32px;
+      padding: 0 16px;
+      align-items: center;
+      grid-template-columns: 54% 14% 15% 17%;
+      color: $color-muted;
+      font-size: 14px;
+      line-height: 16px;
+    }
+  }
+
+  .price-list {
+    display: block !important;
+    transform: none !important;
+
+    &__item {
+      display: grid;
+      width: 100% !important;
+      height: 65px;
+      padding: 0 16px;
+      align-items: center;
+      grid-template-columns: 54% 14% 15% 17%;
+      gap: 0;
+      border-radius: 0;
+
+      &:first-child { border-radius: 6px 6px 0 0; }
+      &:last-child { border-radius: 0 0 6px 6px; }
+
+      &:not(:last-child)::after {
+        position: absolute;
+        right: 16px;
+        bottom: 0;
+        left: 16px;
+        height: 1px;
+        background: $color-border;
+        content: '';
+      }
+
+      .order-button { position: static; justify-self: end; }
+    }
+
+    &__label { display: none; }
+  }
+
+  .price-section .price-list__item {
+    display: grid;
+    height: 65px;
+  }
+
+  .price-section .price-section__slider {
+    width: 100%;
+    margin-right: 0;
+    margin-left: 0;
+  }
+
+  .commercial-offer { padding: 0; margin-top: 24px; }
+}
+
+@media (min-width: $desktop) {
+  .price-section {
+    &__title { padding-right: 32px; padding-left: 32px; }
+    &__body { padding-right: 32px; padding-left: 32px; }
+    &__header {
+      padding-right: 24px;
+      padding-left: 24px;
+      grid-template-columns: 46.77% 22.41% 18.98% 11.84%;
+    }
+  }
+
+  .price-list {
+    &__item {
+      padding-right: 24px;
+      padding-left: 24px;
+      grid-template-columns: 46.77% 22.41% 18.98% 11.84%;
+
+      &:not(:last-child)::after {
+        right: 24px;
+        left: 24px;
+      }
+    }
+  }
+}

@@ -1,126 +1,33 @@
-# Webpack Static Site Starter Kit
+# CPS — макет 3.1.5
 
-## Требования к проекту
+Адаптивная страница сервисного центра по макету Figma.
 
-- [Node 14.18.3](https://nodejs.org/download/release/v14.18.3/)
-- [NVM/MacOC](https://tecadmin.net/install-nvm-macos-with-homebrew/)
-- [NVM/Windows](https://github.com/coreybutler/nvm-windows/releases) Если Windows то установка только от имени администратора
-- [Yarn](https://yarnpkg.com/)
-
----
-
-## Использование
-
-Клонировать репозиторий
+## Запуск
 
 ```bash
-git clone https://github.com/alex-karo/webpack-static-template block7
-```
-
-В папке block7 перейти в папку проекта
-
-```bash
-cd block7
-```
-
-Удалить папку .git
-
-```bash
-rm -rf .git
-```
-
----
-
-## Если создаете новый проект в github.com
-
-нужно будет инициализировать git проект, _если данная команда не сработает значит версия git установлена старая, нужно обновить её_
-
-```properties
-git init -b main
-```
-
-добавить все изменения и сделать первый коммит
-
-```properties
-git add . && git commit -m "initial commit"
-```
-
-соединить git удаленный с локальным, *USER* (пользователь) и *REPO* (репозиторий)
-
-```properties
-git remote add origin https://github.com/USER/REPO.git
-```
-
-проверить на то что есть соединение
-
-```properties
-git remote -v
-```
-
-отправить изменения в удаленный репозиторий
-
-```properties
-git push origin main
-```
-
----
-
-## Проверка версии ноды
-
-Должно вывести версию ноды 14.18.3
-
-```properties
-node -v
-```
-
----
-
-## Два метода установки зависимостей
-
-Установка зависимостей через NPM
-
-```properties
 npm install
+npm start
 ```
 
-Установка зависимостей через Yarn
+Сборка проекта:
 
-```properties
-yarn
+```bash
+npm run build
 ```
 
----
+Готовые файлы появятся в папке `dist`.
 
-## Два метода запуска приложения
+## Простая структура
 
-Для запуска веб-сервера через NPM
+- `src/index.html` — разметка страницы;
+- `src/js/index.js` — меню, модальные окна, списки и Swiper;
+- `src/scss/_variables.scss` — цвета и брейкпоинты;
+- `src/scss/_fonts.scss` — шрифты;
+- `src/scss/_base.scss` — общие стили страницы;
+- `src/scss/blocks` — стили, разделённые по логическим БЭМ-блокам;
+- `src/scss/style.scss` — подключение SCSS-файлов;
+- `src/img` и `src/fonts` — изображения и шрифты.
 
-```properties
-npm run start
-```
+Сборка основана на `webpack-static-template`. После сборки создаются обычные файлы `dist/style.css` и `dist/js/bundle.js`.
 
-Для запуска веб-сервера через Yarn
-
-```properties
-yarn start
-```
-
----
-
-## Два метода загрузки на Github Pages
-
-### Ваш репозиторий должен быть связан с github.com репозиторием, после этого выполняем
-
-Загрузка на Github Pages через NPM
-
-```properties
-npm run deploy
-```
-
-Загрузка на Github Pages через Yarn
-
-```properties
-yarn deploy
-```
-
-Основано на [этой статье](https://hackernoon.com/lets-start-with-webpack-4-91a0f1dba02e)
+Swiper включается на ширине до 767 px и сразу выключается при переходе на планшетную версию. При обратном переходе слайдер создаётся заново без перезагрузки страницы.

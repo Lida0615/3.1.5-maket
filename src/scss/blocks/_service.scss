@@ -1,0 +1,181 @@
+@use '../variables' as *;
+
+.service {
+  padding-top: 24px;
+
+  &__header {
+    display: flex;
+    padding: 0 16px;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__title {
+    position: relative;
+    font-size: 28px;
+    font-weight: 700;
+    line-height: 40px;
+    letter-spacing: -0.6px;
+
+    &::before {
+      position: absolute;
+      top: 0;
+      left: -16px;
+      width: 4px;
+      height: 40px;
+      border-radius: 0 4px 4px 0;
+      background: $color-accent;
+      content: '';
+    }
+  }
+
+  &__actions {
+    display: none;
+    gap: 30px;
+  }
+
+  &__action {
+    display: flex;
+    padding: 0;
+    align-items: center;
+    gap: 8px;
+    border: 0;
+    background: transparent;
+    font-weight: 500;
+    letter-spacing: -0.2px;
+    cursor: pointer;
+  }
+
+  &__intro {
+    display: flex;
+    margin-top: 24px;
+    flex-direction: column;
+  }
+
+  &__about { padding: 0 16px; }
+
+  &__image {
+    width: 100%;
+    height: 176px;
+    margin-top: 16px;
+    object-fit: cover;
+  }
+}
+
+.service-nav {
+  position: relative;
+  margin: 24px 0 0 16px;
+  overflow: hidden;
+
+  &::after {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 24px;
+    height: 40px;
+    background: linear-gradient(to left, $color-background, rgba($color-background, 0));
+    content: '';
+    pointer-events: none;
+  }
+
+  &__list {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar { display: none; }
+  }
+
+  &__item { flex: 0 0 auto; }
+
+  &__link {
+    display: block;
+    height: 40px;
+    padding: 8px 16px;
+    color: $color-muted;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+    white-space: nowrap;
+
+    &--active {
+      padding-top: 6px;
+      padding-bottom: 6px;
+      border: 2px solid $color-accent-soft;
+      border-radius: 6px;
+      background: $color-white;
+    }
+  }
+}
+
+.about {
+  &__text {
+    height: 90px;
+    overflow: hidden;
+  }
+
+  &__paragraph {
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 0.2px;
+    + .about__paragraph { margin-top: 18px; }
+  }
+
+  &__toggle { margin-top: 16px; }
+  &--expanded &__text { height: auto; }
+}
+
+@media (min-width: $tablet) {
+  .service {
+    &__header { padding: 0 24px; }
+    &__title::before { left: -24px; }
+
+    &__intro {
+      display: grid;
+      margin-top: 32px;
+      padding: 0 24px 40px;
+      grid-template-columns: minmax(280px, 312px) minmax(0, 1fr);
+      gap: 48px;
+    }
+
+    &__about { padding: 0; }
+    &__image { height: 176px; margin-top: 0; border-radius: 6px; }
+  }
+
+  .service-nav { margin: 32px 0 0 24px; }
+
+  .about {
+    &__text { height: 160px; }
+    &__paragraph { line-height: 20px; letter-spacing: 0; }
+    &__toggle { margin-top: 10px; }
+  }
+}
+
+@media (min-width: $desktop) {
+  .service {
+    padding-top: 42px;
+    &__header { padding: 0 32px; }
+    &__title::before { left: -32px; }
+    &__actions { display: flex; }
+
+    &__intro {
+      margin-top: 7px;
+      padding: 0 29px 40px 34px;
+      grid-template-columns: minmax(0, 490px) minmax(0, 531px);
+      gap: 36px;
+    }
+
+    &__about { padding-top: 9px; }
+    &__image { height: 307px; }
+  }
+
+  .service-nav {
+    margin: 8px 32px 0;
+    &::after { display: none; }
+    &__list { flex-wrap: wrap; overflow: visible; row-gap: 2px; }
+  }
+
+  .about {
+    &__text { height: 160px; overflow: visible; }
+    &__toggle { margin-top: 14px; }
+  }
+}

@@ -1,0 +1,139 @@
+@use '../variables' as *;
+
+.catalog {
+  overflow: hidden;
+
+  &__title {
+    display: flex;
+    min-height: 80px;
+    padding: 16px;
+    align-items: center;
+    border-top: 1px solid $color-line;
+    color: $color-muted;
+    background: linear-gradient(to right, $color-background, $color-white);
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 24px;
+    letter-spacing: -0.2px;
+    text-transform: uppercase;
+  }
+
+  &__body { padding: 16px 0 24px; }
+
+  &__slider {
+    position: relative;
+    padding: 0 0 0 16px;
+
+    &::after {
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      right: 0;
+      width: 24px;
+      height: calc(100% - 28px);
+      background: linear-gradient(to left, $color-background 16%, rgba($color-background, 0));
+      content: '';
+      pointer-events: none;
+    }
+  }
+
+  &__pagination {
+    position: static;
+    display: flex;
+    min-height: 12px;
+    margin-top: 16px;
+    justify-content: center;
+
+    .swiper-pagination-bullet {
+      width: 12px;
+      height: 12px;
+      margin: 0 6px !important;
+      background: #dddddd;
+      opacity: 1;
+    }
+
+    .swiper-pagination-bullet-active { background: $color-placeholder; }
+  }
+
+  &__toggle { display: none; }
+}
+
+.card-grid { align-items: stretch; }
+
+.brand-card,
+.device-card {
+  display: flex;
+  width: 240px !important;
+  padding: 16px;
+  justify-content: space-between;
+  border: 1px solid $color-border;
+  border-radius: 6px;
+  background: $color-white;
+}
+
+.catalog .brand-card,
+.catalog .device-card {
+  display: flex;
+}
+
+.brand-card {
+  height: 72px;
+  align-items: center;
+
+  &__logo {
+    max-width: 128px;
+    max-height: 52px;
+    object-fit: contain;
+  }
+}
+
+.device-card {
+  height: 160px;
+  align-items: flex-start;
+  .go-button { align-self: flex-end; }
+  &__link { font-weight: 500; letter-spacing: -0.2px; }
+}
+
+@media (min-width: $tablet) {
+  .catalog {
+    &__title { min-height: 56px; padding: 16px 24px; }
+    &__body { padding: 24px 24px 32px; }
+    &__slider { width: 100%; margin-left: 0; padding: 0; overflow: visible; }
+    &__slider::after,
+    &__pagination { display: none; }
+    &__toggle { display: inline-flex; margin-top: 24px; }
+
+    &:not(.catalog--expanded) {
+      &.catalog--brands .brand-card:nth-child(n + 7),
+      &.catalog--devices .device-card:nth-child(n + 4) { display: none; }
+    }
+  }
+
+  .card-grid {
+    display: grid !important;
+    width: 100%;
+    height: auto;
+    gap: 16px 24px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    transform: none !important;
+  }
+
+  .brand-card,
+  .device-card { width: 100% !important; }
+}
+
+@media (min-width: $desktop) {
+  .catalog {
+    &__title { padding-right: 32px; padding-left: 32px; }
+    &__body { padding-right: 32px; padding-left: 32px; }
+
+    &:not(.catalog--expanded) {
+      &.catalog--brands .brand-card:nth-child(n + 7),
+      &.catalog--devices .device-card:nth-child(n + 4) { display: flex; }
+      &.catalog--brands .brand-card:nth-child(n + 9),
+      &.catalog--devices .device-card:nth-child(n + 5) { display: none; }
+    }
+  }
+
+  .card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 32px; }
+}
